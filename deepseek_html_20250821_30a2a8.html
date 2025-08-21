@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>惠州明德 - 业务员周计划表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f9fafc;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: #2874a6;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e3e9f1;
+            display: flex;
+            align-items: center;
+        }
+        h2 i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce1e8;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e3e9f1;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover {
+            background-color: #f5f8fb;
+        }
+        .btn-container {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2e86c1 0%, #1a5276 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 82, 118, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(26, 82, 118, 0.4);
+        }
+        .btn i {
+            margin-right: 10px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #1a5276;
+            color: white;
+            font-size: 14px;
+        }
+        .priority-high {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .priority-medium {
+            background-color: #fff8e1;
+            color: #f57c00;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .priority-low {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .tips {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+            border-left: 4px solid #2196f3;
+        }
+        .tips h3 {
+            color: #2196f3;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .content {
+                padding: 20px;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h1>惠州明德业务员周计划表</h1>
+            <p>高效规划每周工作，精准跟踪客户进展</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2><i class="fas fa-user"></i> 基本信息</h2>
+                <div class="form-group">
+                    <label for="salesperson">业务员姓名</label>
+                    <input type="text" id="salesperson" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="week">计划周次</label>
+                    <input type="week" id="week">
+                </div>
+                <div class="form-group">
+                    <label for="supervisor">直属主管</label>
+                    <input type="text" id="supervisor" placeholder="请输入主管姓名">
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-chart-pie"></i> 上周总结</h2>
+                <div class="form-group">
+                    <label for="achievements">主要成果</label>
+                    <textarea id="achievements" placeholder="请描述上周取得的主要成果..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="challenges">遇到的挑战</label>
+                    <textarea id="challenges" placeholder="请描述上周遇到的主要挑战..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="lessons">经验教训</label>
+                    <textarea id="lessons" placeholder="请总结上周的经验教训..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-users"></i> 本周客户跟进计划</h2>
+                
+                <div class="tips">
+                    <h3><i class="fas fa-lightbulb"></i> 跟进提示</h3>
+                    <p>根据客户等级制定不同的跟进策略：S级客户每月至少一次深度沟通，A级客户按项目节点紧密沟通，B+级客户每周2-3次跟进，B-级客户每周1次有价值跟进。</p>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>客户姓名</th>
+                            <th>公司名称</th>
+                            <th>客户等级</th>
+                            <th>计划行动</th>
+                            <th>期望结果</th>
+                            <th>优先级</th>
+                            <th>计划时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" placeholder="客户姓名"></td>
+                            <td><input type="text" placeholder="公司名称"></td>
+                            <td>
+                                <select>
+                                    <option value="S">S级（战略合作伙伴）</option>
+                                    <option value="A">A级（已成交客户）</option>
+                                    <option value="B+">B+级（高意向未成交）</option>
+                                    <option value="B-">B-级（有意向但有顾虑）</option>
+                                    <option value="C">C级（有联系未详谈）</option>
+                                    <option value="D">D级（社会潜在客户）</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="计划行动"></td>
+                            <td><input type="text" placeholder="期望结果"></td>
+                            <td>
+                                <select>
+                                    <option value="high">高</option>
+                                    <option value="medium">中</option>
+                                    <option value="low">低</option>
+                                </select>
+                            </td>
+                            <td><input type="date"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" placeholder="客户姓名"></td>
+                            <td><input type="text" placeholder="公司名称"></td>
+                            <td>
+                                <select>
+                                    <option value="S">S级（战略合作伙伴）</option>
+                                    <option value="A">A级（已成交客户）</option>
+                                    <option value="B+">B+级（高意向未成交）</option>
+                                    <option value="B-">B-级（有意向但有顾虑）</option>
+                                    <option value="C">C级（有联系未详谈）</option>
+                                    <option value="D">D级（社会潜在客户）</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="计划行动"></td>
+                            <td><input type="text" placeholder="期望结果"></td>
+                            <td>
+                                <select>
+                                    <option value="high">高</option>
+                                    <option value="medium">中</option>
+                                    <option value="low">低</option>
+                                </select>
+                            </td>
+                            <td><input type="date"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" placeholder="客户姓名"></td>
+                            <td><input type="text" placeholder="公司名称"></td>
+                            <td>
+                                <select>
+                                    <option value="S">S级（战略合作伙伴）</option>
+                                    <option value="A">A级（已成交客户）</option>
+                                    <option value="B+">B+级（高意向未成交）</option>
+                                    <option value="B-">B-级（有意向但有顾虑）</option>
+                                    <option value="C">C级（有联系未详谈）</option>
+                                    <option value="D">D级（社会潜在客户）</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="计划行动"></td>
+                            <td><input type="text" placeholder="期望结果"></td>
+                            <td>
+                                <select>
+                                    <option value="high">高</option>
+                                    <option value="medium">中</option>
+                                    <option value="low">低</option>
+                                </select>
+                            </td>
+                            <td><input type="date"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> 本周目标设定</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>目标类型</th>
+                            <th>目标内容</th>
+                            <th>衡量指标</th>
+                            <th>目标值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>客户开发</td>
+                            <td><input type="text" placeholder="如：新增潜在客户数量"></td>
+                            <td><input type="text" placeholder="如：新增客户数"></td>
+                            <td><input type="text" placeholder="如：5家"></td>
+                        </tr>
+                        <tr>
+                            <td>销售业绩</td>
+                            <td><input type="text" placeholder="如：签约金额目标"></td>
+                            <td><input type="text" placeholder="如：合同金额"></td>
+                            <td><input type="text" placeholder="如：100,000元"></td>
+                        </tr>
+                        <tr>
+                            <td>客户关系</td>
+                            <td><input type="text" placeholder="如：客户拜访次数"></td>
+                            <td><input type="text" placeholder="如：拜访次数"></td>
+                            <td><input type="text" placeholder="如：3次"></td>
+                        </tr>
+                        <tr>
+                            <td>学习提升</td>
+                            <td><input type="text" placeholder="如：产品知识学习"></td>
+                            <td><input type="text" placeholder="如：学习时长"></td>
+                            <td><input type="text" placeholder="如：2小时"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-hands-helping"></i> 所需支持与资源</h2>
+                <div class="form-group">
+                    <label for="resources">需要公司提供的资源支持（如资料、人员配合、预算等）</label>
+                    <textarea id="resources" placeholder="请描述需要的资源支持..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="support">需要主管提供的指导与支持</label>
+                    <textarea id="support" placeholder="请描述需要的主管支持..."></textarea>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="downloadWord()"><i class="fas fa-download"></i> 下载Word文档</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>惠州明德企业管理咨询有限公司 © 2023 | 高效工作，成就卓越</p>
+        </div>
+    </div>
+
+    <script>
+        // 自动设置本周为默认周次
+        window.onload = function() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const weekNumber = getWeekNumber(today);
+            document.getElementById('week').value = `${year}-W${weekNumber.toString().padStart(2, '0')}`;
+        };
+        
+        // 计算是一年中的第几周
+        function getWeekNumber(d) {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay()||7));
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+            const weekNo = Math.ceil(( ( (d - yearStart) / 86400000) + 1)/7);
+            return weekNo;
+        }
+        
+        // 下载Word文档功能
+        function downloadWord() {
+            // 获取当前日期作为默认文件名
+            const date = new Date();
+            const fileName = `惠州明德周计划表_${date.getFullYear()}${(date.getMonth()+1).toString().padStart(2,'0')}${date.getDate().toString().padStart(2,'0')}.doc`;
+            
+            // 获取要导出的HTML内容
+            const content = document.documentElement.outerHTML;
+            
+            // 创建一个Blob对象
+            const blob = new Blob(['<!DOCTYPE html><html>' + content + '</html>'], {type: 'application/msword'});
+            
+            // 创建一个下载链接并触发下载
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('周计划表已下载！');
+        }
+    </script>
+</body>
+</html>
